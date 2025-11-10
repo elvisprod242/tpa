@@ -1,0 +1,1120 @@
+{
+  "entities": {
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user of the application.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the User entity."
+        },
+        "username": {
+          "type": "string",
+          "description": "The user's username."
+        },
+        "nom": {
+          "type": "string",
+          "description": "The user's last name."
+        },
+        "prenom": {
+          "type": "string",
+          "description": "The user's first name."
+        },
+        "role": {
+          "type": "string",
+          "description": "The user's role within the application."
+        }
+      },
+      "required": [
+        "id",
+        "username",
+        "nom",
+        "prenom",
+        "role"
+      ]
+    },
+    "Partenaire": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Partenaire",
+      "type": "object",
+      "description": "Represents a partner.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Partenaire entity."
+        },
+        "nom": {
+          "type": "string",
+          "description": "The name of the partner."
+        }
+      },
+      "required": [
+        "id",
+        "nom"
+      ]
+    },
+    "Conducteur": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Conducteur",
+      "type": "object",
+      "description": "Represents a driver.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Conducteur entity."
+        },
+        "nom": {
+          "type": "string",
+          "description": "The driver's last name."
+        },
+        "prenom": {
+          "type": "string",
+          "description": "The driver's first name."
+        },
+        "numeroPermis": {
+          "type": "string",
+          "description": "The driver's license number."
+        },
+        "categoriePermis": {
+          "type": "string",
+          "description": "The driver's license category."
+        },
+        "cleObc": {
+          "type": "string",
+          "description": "The driver's OBC key."
+        },
+        "lieuTravail": {
+          "type": "string",
+          "description": "The driver's place of work."
+        }
+      },
+      "required": [
+        "id",
+        "nom",
+        "prenom",
+        "numeroPermis",
+        "categoriePermis",
+        "cleObc",
+        "lieuTravail"
+      ]
+    },
+    "Vehicule": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Vehicule",
+      "type": "object",
+      "description": "Represents a vehicle.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Vehicule entity."
+        },
+        "nom": {
+          "type": "string",
+          "description": "The vehicle's name."
+        },
+        "immatriculation": {
+          "type": "string",
+          "description": "The vehicle's registration number."
+        },
+        "conducteurId": {
+          "type": "string",
+          "description": "Reference to Conducteur. (Relationship: Conducteur 1:N Vehicule)"
+        }
+      },
+      "required": [
+        "id",
+        "nom",
+        "immatriculation",
+        "conducteurId"
+      ]
+    },
+    "Rapport": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Rapport",
+      "type": "object",
+      "description": "Represents a report.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Rapport entity."
+        },
+        "date": {
+          "type": "string",
+          "description": "The date of the report."
+        },
+        "jour": {
+          "type": "string",
+          "description": "The day of the week of the report."
+        },
+        "partenaireId": {
+          "type": "string",
+          "description": "Reference to Partenaire. (Relationship: Partenaire 1:N Rapport)"
+        },
+        "conducteurId": {
+          "type": "string",
+          "description": "Reference to Conducteur. (Relationship: Conducteur 1:N Rapport)"
+        },
+        "invariantId": {
+          "type": "string",
+          "description": "Reference to Invariant. (Relationship: Invariant 1:N Rapport)"
+        },
+        "premièreHeureDebutTrajet": {
+          "type": "string",
+          "description": "The start time of the first trip."
+        },
+        "heureFinDernierTrajet": {
+          "type": "string",
+          "description": "The end time of the last trip."
+        },
+        "tempsConduite": {
+          "type": "string",
+          "description": "The driving time."
+        },
+        "tempsAttente": {
+          "type": "string",
+          "description": "The waiting time."
+        },
+        "duree": {
+          "type": "string",
+          "description": "The duration."
+        },
+        "dureeRalenti": {
+          "type": "string",
+          "description": "The idling duration."
+        },
+        "distanceKm": {
+          "type": "string",
+          "description": "The distance in kilometers."
+        },
+        "vitesseMoyenne": {
+          "type": "string",
+          "description": "The average speed."
+        },
+        "vitesseMaximale": {
+          "type": "string",
+          "description": "The maximum speed."
+        }
+      },
+      "required": [
+        "id",
+        "date",
+        "jour",
+        "partenaireId",
+        "conducteurId",
+        "invariantId",
+        "premièreHeureDebutTrajet",
+        "heureFinDernierTrajet",
+        "tempsConduite",
+        "tempsAttente",
+        "duree",
+        "dureeRalenti",
+        "distanceKm",
+        "vitesseMoyenne",
+        "vitesseMaximale"
+      ]
+    },
+    "Procedure": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Procedure",
+      "type": "object",
+      "description": "Represents a procedure.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Procedure entity."
+        },
+        "partenaireId": {
+          "type": "string",
+          "description": "Reference to Partenaire. (Relationship: Partenaire 1:N Procedure)"
+        },
+        "file": {
+          "type": "string",
+          "description": "The file path of the procedure document."
+        }
+      },
+      "required": [
+        "id",
+        "partenaireId",
+        "file"
+      ]
+    },
+    "Invariant": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Invariant",
+      "type": "object",
+      "description": "Represents an invariant.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Invariant entity."
+        },
+        "partenaireId": {
+          "type": "string",
+          "description": "Reference to Partenaire. (Relationship: Partenaire 1:N Invariant)"
+        },
+        "titre": {
+          "type": "string",
+          "description": "The title of the invariant."
+        },
+        "description": {
+          "type": "string",
+          "description": "The description of the invariant."
+        }
+      },
+      "required": [
+        "id",
+        "partenaireId",
+        "titre",
+        "description"
+      ]
+    },
+    "Objectif": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Objectif",
+      "type": "object",
+      "description": "Represents an objective.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Objectif entity."
+        },
+        "partenaireId": {
+          "type": "string",
+          "description": "Reference to Partenaire. (Relationship: Partenaire 1:N Objectif)"
+        },
+        "invariantId": {
+          "type": "string",
+          "description": "Reference to Invariant. (Relationship: Invariant 1:N Objectif)"
+        },
+        "chapitre": {
+          "type": "string",
+          "description": "The chapter of the objective."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N Objectif)"
+        },
+        "cible": {
+          "type": "number",
+          "description": "The target value of the objective."
+        },
+        "unite": {
+          "type": "string",
+          "description": "The unit of the target value."
+        },
+        "mode": {
+          "type": "string",
+          "description": "The mode of the objective."
+        },
+        "frequence": {
+          "type": "string",
+          "description": "The frequency of the objective."
+        }
+      },
+      "required": [
+        "id",
+        "partenaireId",
+        "invariantId",
+        "chapitre",
+        "userId",
+        "cible",
+        "unite",
+        "mode",
+        "frequence"
+      ]
+    },
+    "Infraction": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Infraction",
+      "type": "object",
+      "description": "Represents an infraction.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Infraction entity."
+        },
+        "partenaireId": {
+          "type": "string",
+          "description": "Reference to Partenaire. (Relationship: Partenaire 1:N Infraction)"
+        },
+        "date": {
+          "type": "string",
+          "description": "The date of the infraction."
+        },
+        "rapportsId": {
+          "type": "string",
+          "description": "Reference to Rapport. (Relationship: Rapport 1:N Infraction)"
+        },
+        "typeInfraction": {
+          "type": "string",
+          "description": "The type of infraction."
+        },
+        "nombre": {
+          "type": "number",
+          "description": "The number of infractions."
+        },
+        "mesureDisciplinaire": {
+          "type": "string",
+          "description": "The disciplinary measure taken."
+        },
+        "autresMesuresDisciplinaire": {
+          "type": "string",
+          "description": "Other disciplinary measures taken."
+        },
+        "suivi": {
+          "type": "boolean",
+          "description": "Indicates whether the infraction is being followed up on."
+        },
+        "amelioration": {
+          "type": "boolean",
+          "description": "Indicates whether there has been an improvement."
+        },
+        "dateSuivi": {
+          "type": "string",
+          "description": "The date of the follow-up."
+        }
+      },
+      "required": [
+        "id",
+        "partenaireId",
+        "date",
+        "rapportsId",
+        "typeInfraction",
+        "nombre",
+        "mesureDisciplinaire",
+        "autresMesuresDisciplinaire",
+        "suivi",
+        "amelioration",
+        "dateSuivi"
+      ]
+    },
+    "InfractionsFile": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "InfractionsFile",
+      "type": "object",
+      "description": "Represents a file associated with an infraction.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the InfractionsFile entity."
+        },
+        "infractionsId": {
+          "type": "string",
+          "description": "Reference to Infraction. (Relationship: Infraction 1:N InfractionsFile)"
+        },
+        "file": {
+          "type": "string",
+          "description": "The file path of the infraction file."
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of the file."
+        }
+      },
+      "required": [
+        "id",
+        "infractionsId",
+        "file",
+        "description"
+      ]
+    },
+    "Kpi": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Kpi",
+      "type": "object",
+      "description": "Represents a key performance indicator.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Kpi entity."
+        },
+        "partenaireId": {
+          "type": "string",
+          "description": "Reference to Partenaire. (Relationship: Partenaire 1:N Kpi)"
+        },
+        "rapportsId": {
+          "type": "string",
+          "description": "Reference to Rapport. (Relationship: Rapport 1:N Kpi)"
+        },
+        "objectif": {
+          "type": "number",
+          "description": "The target value of the KPI."
+        },
+        "unite": {
+          "type": "string",
+          "description": "The unit of the KPI."
+        },
+        "commentaire": {
+          "type": "string",
+          "description": "A comment on the KPI."
+        }
+      },
+      "required": [
+        "id",
+        "partenaireId",
+        "rapportsId",
+        "objectif",
+        "unite",
+        "commentaire"
+      ]
+    },
+    "Equipement": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Equipement",
+      "type": "object",
+      "description": "Represents a piece of equipment.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Equipement entity."
+        },
+        "partenaireId": {
+          "type": "string",
+          "description": "Reference to Partenaire. (Relationship: Partenaire 1:N Equipement)"
+        },
+        "date": {
+          "type": "string",
+          "description": "The date of the equipment installation."
+        },
+        "vehiculeId": {
+          "type": "string",
+          "description": "Reference to Vehicule. (Relationship: Vehicule 1:N Equipement)"
+        },
+        "balise": {
+          "type": "boolean",
+          "description": "Indicates whether a beacon is installed."
+        },
+        "camera": {
+          "type": "boolean",
+          "description": "Indicates whether a camera is installed."
+        },
+        "detecteurDeFatigue": {
+          "type": "boolean",
+          "description": "Indicates whether a fatigue detector is installed."
+        }
+      },
+      "required": [
+        "id",
+        "partenaireId",
+        "date",
+        "vehiculeId",
+        "balise",
+        "camera",
+        "detecteurDeFatigue"
+      ]
+    },
+    "Distance": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Distance",
+      "type": "object",
+      "description": "Represents a distance.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Distance entity."
+        },
+        "rapportsId": {
+          "type": "string",
+          "description": "Reference to Rapport. (Relationship: Rapport 1:N Distance)"
+        },
+        "date": {
+          "type": "string",
+          "description": "The date of the distance measurement."
+        },
+        "globalsId": {
+          "type": "string",
+          "description": "Reference to Globals. (Relationship: Globals 1:N Distance)"
+        }
+      },
+      "required": [
+        "id",
+        "rapportsId",
+        "date",
+        "globalsId"
+      ]
+    },
+    "TempsTravail": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "TempsTravail",
+      "type": "object",
+      "description": "Represents working time.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the TempsTravail entity."
+        },
+        "partenaireId": {
+          "type": "string",
+          "description": "Reference to Partenaire. (Relationship: Partenaire 1:N TempsTravail)"
+        },
+        "rapportsId": {
+          "type": "string",
+          "description": "Reference to Rapport. (Relationship: Rapport 1:N TempsTravail)"
+        },
+        "objectif": {
+          "type": "number",
+          "description": "The target value for working time."
+        },
+        "analyseCause": {
+          "type": "string",
+          "description": "The cause analysis of the working time."
+        },
+        "actionPrise": {
+          "type": "string",
+          "description": "The action taken to address the working time."
+        },
+        "suivi": {
+          "type": "string",
+          "description": "The follow-up on the working time."
+        }
+      },
+      "required": [
+        "id",
+        "partenaireId",
+        "rapportsId",
+        "objectif",
+        "analyseCause",
+        "actionPrise",
+        "suivi"
+      ]
+    },
+    "TempsConduite": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "TempsConduite",
+      "type": "object",
+      "description": "Represents driving time.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the TempsConduite entity."
+        },
+        "partenaireId": {
+          "type": "string",
+          "description": "Reference to Partenaire. (Relationship: Partenaire 1:N TempsConduite)"
+        },
+        "rapportsId": {
+          "type": "string",
+          "description": "Reference to Rapport. (Relationship: Rapport 1:N TempsConduite)"
+        },
+        "objectif": {
+          "type": "number",
+          "description": "The target value for driving time."
+        },
+        "analyseCause": {
+          "type": "string",
+          "description": "The cause analysis of the driving time."
+        },
+        "actionPrise": {
+          "type": "string",
+          "description": "The action taken to address the driving time."
+        },
+        "suivi": {
+          "type": "string",
+          "description": "The follow-up on the driving time."
+        }
+      },
+      "required": [
+        "id",
+        "partenaireId",
+        "rapportsId",
+        "objectif",
+        "analyseCause",
+        "actionPrise",
+        "suivi"
+      ]
+    },
+    "ControleCabine": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ControleCabine",
+      "type": "object",
+      "description": "Represents a cab inspection.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the ControleCabine entity."
+        },
+        "partenaireId": {
+          "type": "string",
+          "description": "Reference to Partenaire. (Relationship: Partenaire 1:N ControleCabine)"
+        },
+        "date": {
+          "type": "string",
+          "description": "The date of the cab inspection."
+        },
+        "file": {
+          "type": "string",
+          "description": "The file path of the cab inspection document."
+        },
+        "commentaire": {
+          "type": "string",
+          "description": "A comment on the cab inspection."
+        }
+      },
+      "required": [
+        "id",
+        "partenaireId",
+        "date",
+        "file",
+        "commentaire"
+      ]
+    },
+    "PlanningCommunication": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "PlanningCommunication",
+      "type": "object",
+      "description": "Represents a communication plan.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the PlanningCommunication entity."
+        },
+        "partenaireId": {
+          "type": "string",
+          "description": "Reference to Partenaire. (Relationship: Partenaire 1:N PlanningCommunication)"
+        },
+        "periode": {
+          "type": "string",
+          "description": "The period of the communication plan."
+        },
+        "theme": {
+          "type": "string",
+          "description": "The theme of the communication plan."
+        },
+        "animateur": {
+          "type": "string",
+          "description": "The facilitator of the communication plan."
+        }
+      },
+      "required": [
+        "id",
+        "partenaireId",
+        "periode",
+        "theme",
+        "animateur"
+      ]
+    },
+    "Communication": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Communication",
+      "type": "object",
+      "description": "Represents a communication.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Communication entity."
+        },
+        "partenaireId": {
+          "type": "string",
+          "description": "Reference to Partenaire. (Relationship: Partenaire 1:N Communication)"
+        },
+        "planningCommunicationId": {
+          "type": "string",
+          "description": "Reference to PlanningCommunication. (Relationship: PlanningCommunication 1:N Communication)"
+        },
+        "video": {
+          "type": "string",
+          "description": "The video of the communication."
+        },
+        "canal": {
+          "type": "string",
+          "description": "The channel of the communication."
+        }
+      },
+      "required": [
+        "id",
+        "partenaireId",
+        "planningCommunicationId",
+        "video",
+        "canal"
+      ]
+    },
+    "Scp": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Scp",
+      "type": "object",
+      "description": "Represents a safety control point.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Scp entity."
+        },
+        "partenaireId": {
+          "type": "string",
+          "description": "Reference to Partenaire. (Relationship: Partenaire 1:N Scp)"
+        },
+        "rapportsId": {
+          "type": "string",
+          "description": "Reference to Rapport. (Relationship: Rapport 1:N Scp)"
+        },
+        "sanction": {
+          "type": "string",
+          "description": "The sanction of the safety control point."
+        },
+        "type": {
+          "type": "string",
+          "description": "The type of the safety control point."
+        },
+        "value": {
+          "type": "number",
+          "description": "The value of the safety control point."
+        }
+      },
+      "required": [
+        "id",
+        "partenaireId",
+        "rapportsId",
+        "sanction",
+        "type",
+        "value"
+      ]
+    },
+    "Globals": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Globals",
+      "type": "object",
+      "description": "Represents global data.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Globals entity."
+        }
+      },
+      "required": [
+        "id"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "email",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores user profiles. Path-based ownership for private user data.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/partenaires/{partenaireId}",
+        "definition": {
+          "entityName": "Partenaire",
+          "schema": {
+            "$ref": "#/backend/entities/Partenaire"
+          },
+          "description": "Stores partner information.",
+          "params": [
+            {
+              "name": "partenaireId",
+              "description": "The unique identifier for the partner."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/conducteurs/{conducteurId}",
+        "definition": {
+          "entityName": "Conducteur",
+          "schema": {
+            "$ref": "#/backend/entities/Conducteur"
+          },
+          "description": "Stores driver information.",
+          "params": [
+            {
+              "name": "conducteurId",
+              "description": "The unique identifier for the driver."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/vehicules/{vehiculeId}",
+        "definition": {
+          "entityName": "Vehicule",
+          "schema": {
+            "$ref": "#/backend/entities/Vehicule"
+          },
+          "description": "Stores vehicle information.  Access managed via driverId.",
+          "params": [
+            {
+              "name": "vehiculeId",
+              "description": "The unique identifier for the vehicle."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/rapports/{rapportId}",
+        "definition": {
+          "entityName": "Rapport",
+          "schema": {
+            "$ref": "#/backend/entities/Rapport"
+          },
+          "description": "Stores reports.  Access managed via partenaireId and conducteurId.",
+          "params": [
+            {
+              "name": "rapportId",
+              "description": "The unique identifier for the report."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/procedures/{procedureId}",
+        "definition": {
+          "entityName": "Procedure",
+          "schema": {
+            "$ref": "#/backend/entities/Procedure"
+          },
+          "description": "Stores procedures. Access managed via partenaireId.",
+          "params": [
+            {
+              "name": "procedureId",
+              "description": "The unique identifier for the procedure."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/invariants/{invariantId}",
+        "definition": {
+          "entityName": "Invariant",
+          "schema": {
+            "$ref": "#/backend/entities/Invariant"
+          },
+          "description": "Stores invariants. Access managed via partenaireId.",
+          "params": [
+            {
+              "name": "invariantId",
+              "description": "The unique identifier for the invariant."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/objectifs/{objectifId}",
+        "definition": {
+          "entityName": "Objectif",
+          "schema": {
+            "$ref": "#/backend/entities/Objectif"
+          },
+          "description": "Stores objectives. Access managed via partenaireId and userId.",
+          "params": [
+            {
+              "name": "objectifId",
+              "description": "The unique identifier for the objective."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/infractions/{infractionId}",
+        "definition": {
+          "entityName": "Infraction",
+          "schema": {
+            "$ref": "#/backend/entities/Infraction"
+          },
+          "description": "Stores infractions.  Access managed via partenaireId.",
+          "params": [
+            {
+              "name": "infractionId",
+              "description": "The unique identifier for the infraction."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/infractions_files/{infractionsFileId}",
+        "definition": {
+          "entityName": "InfractionsFile",
+          "schema": {
+            "$ref": "#/backend/entities/InfractionsFile"
+          },
+          "description": "Stores infraction files. Access managed via infractionsId.",
+          "params": [
+            {
+              "name": "infractionsFileId",
+              "description": "The unique identifier for the infractions file."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/kpis/{kpiId}",
+        "definition": {
+          "entityName": "Kpi",
+          "schema": {
+            "$ref": "#/backend/entities/Kpi"
+          },
+          "description": "Stores KPIs.  Access managed via partenaireId.",
+          "params": [
+            {
+              "name": "kpiId",
+              "description": "The unique identifier for the KPI."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/equipements/{equipementId}",
+        "definition": {
+          "entityName": "Equipement",
+          "schema": {
+            "$ref": "#/backend/entities/Equipement"
+          },
+          "description": "Stores equipment information. Access managed via partenaireId.",
+          "params": [
+            {
+              "name": "equipementId",
+              "description": "The unique identifier for the equipment."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/distances/{distanceId}",
+        "definition": {
+          "entityName": "Distance",
+          "schema": {
+            "$ref": "#/backend/entities/Distance"
+          },
+          "description": "Stores distances. Access managed via rapportsId.",
+          "params": [
+            {
+              "name": "distanceId",
+              "description": "The unique identifier for the distance."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/temps_travail/{tempsTravailId}",
+        "definition": {
+          "entityName": "TempsTravail",
+          "schema": {
+            "$ref": "#/backend/entities/TempsTravail"
+          },
+          "description": "Stores working time data. Access managed via partenaireId.",
+          "params": [
+            {
+              "name": "tempsTravailId",
+              "description": "The unique identifier for the working time data."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/temps_conduite/{tempsConduiteId}",
+        "definition": {
+          "entityName": "TempsConduite",
+          "schema": {
+            "$ref": "#/backend/entities/TempsConduite"
+          },
+          "description": "Stores driving time data. Access managed via partenaireId.",
+          "params": [
+            {
+              "name": "tempsConduiteId",
+              "description": "The unique identifier for the driving time data."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/controle_cabine/{controleCabineId}",
+        "definition": {
+          "entityName": "ControleCabine",
+          "schema": {
+            "$ref": "#/backend/entities/ControleCabine"
+          },
+          "description": "Stores cab inspection data. Access managed via partenaireId.",
+          "params": [
+            {
+              "name": "controleCabineId",
+              "description": "The unique identifier for the cab inspection data."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/planning_communication/{planningCommunicationId}",
+        "definition": {
+          "entityName": "PlanningCommunication",
+          "schema": {
+            "$ref": "#/backend/entities/PlanningCommunication"
+          },
+          "description": "Stores communication plan data. Access managed via partenaireId.",
+          "params": [
+            {
+              "name": "planningCommunicationId",
+              "description": "The unique identifier for the planning communication data."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/communications/{communicationId}",
+        "definition": {
+          "entityName": "Communication",
+          "schema": {
+            "$ref": "#/backend/entities/Communication"
+          },
+          "description": "Stores communication data. Access managed via partenaireId.",
+          "params": [
+            {
+              "name": "communicationId",
+              "description": "The unique identifier for the communication data."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/scps/{scpId}",
+        "definition": {
+          "entityName": "Scp",
+          "schema": {
+            "$ref": "#/backend/entities/Scp"
+          },
+          "description": "Stores safety control point data. Access managed via partenaireId.",
+          "params": [
+            {
+              "name": "scpId",
+              "description": "The unique identifier for the safety control point data."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/globals/{globalsId}",
+        "definition": {
+          "entityName": "Globals",
+          "schema": {
+            "$ref": "#/backend/entities/Globals"
+          },
+          "description": "Stores global data.",
+          "params": [
+            {
+              "name": "globalsId",
+              "description": "The unique identifier for the global data."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure is designed to support the application's core features, focusing on secure data management and role-based access control. The structure prioritizes Authorization Independence by avoiding hierarchical authorization dependencies (`get()`). This is achieved by using path-based ownership and membership maps, ensuring that security rules are simple, robust, and easily debuggable. Structural Segregation is implemented to ensure that all documents in a collection share the same security requirements. Segregation of data with different access needs simplifies rules and enhances security. Access Modeling uses consistent patterns for authorization. Private data uses path-based ownership (`/users/{userId}/...`), while collaborative data uses membership maps (`members: {uid1: \"role\", uid2: \"role\"}`). Global roles are managed using dedicated collections (e.g., `/roles_admin/{uid}`), relying on existence over content. This approach simplifies rule creation and maintenance. Data Clarity and Predictability are ensured by using explicit state modeling with dedicated `status` fields and avoiding dynamic keys. Consistent naming conventions are applied across all paths and fields to improve readability and maintainability.\n\nThis design supports the required QAPs (Rules are not Filters). Segregation ensures secure list operations, filtering based on roles and permissions without relying on document content. The membership model facilitates secure collaboration and access control. The separation of roles into dedicated collections simplifies the verification of administrative privileges."
+  }
+}

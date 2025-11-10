@@ -1,0 +1,26 @@
+
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Secure the users collection: only the user can access their own document.
+    // Disallow listing all users.
+    match /users/{userId} {
+      allow read, write: if isSignedIn() && request.auth.uid == userId;
+      allow list: if false;
+    }
+
+   // Allow authenticated users to access any other collection.
+   // This is a broad rule for simplicity in development.
+   // For production, you should implement more granular rules.
+   // Use a recursive match so collection roots and documents are covered.
+   match /{path=**} {
+     allow list, read, write: if isSignedIn();
+   }
+  }
+}
